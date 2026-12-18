@@ -45,6 +45,7 @@ set(${PROJECT_NAME}_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/io/VDBLibrary.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/io/VDBLibraryReader.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/io/VDBLibraryEntryReader.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/material/VolumeDataMaterial.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/service/PendingVDBLibrary.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/service/VDBFileService.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/transfer/VDBTransfer.hpp
@@ -59,6 +60,7 @@ set(${PROJECT_NAME}_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/io/VolumeDirectoryProcessor.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/io/VDBLibraryReader.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/io/VDBLibraryEntryReader.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/material/VolumeDataMaterial.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/service/VDBFileService.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/transfer/VDBTransfer.cpp
 )

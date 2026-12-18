@@ -8,6 +8,7 @@ Volume library for Starlight (`star::volume`): VDB/NanoVDB loading for GPU consu
 - `service/` — `VDBFileService`, which owns the library scan, resolves entries asynchronously, and answers `GetVDBRegistration` lookups (`AllVDBs`, `ByHandle`, `ByDisplayName`, `ByVolumePath`).
 - `data/` — `VolumeDataBase` and grid-class-specific processors (`FogData`, `LevelSetData`); loads OpenVDB grids and converts them to NanoVDB.
 - `transfer/` — `VDBTransfer`, which stages volume data for GPU upload.
+- `material/` — `VolumeDataMaterial`, the StarMaterial owning the volume compute pipeline's volume-input set (pipeline set 1, including the swappable VDB buffer).
 - `command/` — lookup command, reply view (`VDBQueryResult`), and registration types.
 
 ## Build
