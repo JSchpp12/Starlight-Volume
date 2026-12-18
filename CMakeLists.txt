@@ -24,6 +24,7 @@ if(STAR_ENABLE_UBSAN)
 endif()
 
 find_package(starlight_common CONFIG REQUIRED)
+find_package(nlohmann_json CONFIG REQUIRED)
 find_package(OpenVDB CONFIG REQUIRED)
 find_package(TBB CONFIG REQUIRED)
 find_package(zstd CONFIG REQUIRED)
@@ -39,6 +40,14 @@ set(${PROJECT_NAME}_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/command/GetVDBRegistration.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/data/VolumeDataBase.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/data/FogData.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/struct/ExpFogInfo.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/struct/ExpFogInfo_json.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/struct/FogInfo.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/struct/FogInfo_json.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/struct/LinearFogInfo.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/struct/LinearFogInfo_json.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/struct/MarchedFogInfo.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/struct/MarchedFogInfo_json.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/data/LevelSetData.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/io/VolumeFile.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/io/VolumeDirectoryProcessor.hpp
@@ -55,6 +64,10 @@ set(${PROJECT_NAME}_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/command/VDBQueryResult.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/data/VolumeDataBase.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/data/FogData.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/struct/ExpFogInfo_json.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/struct/FogInfo_json.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/struct/LinearFogInfo_json.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/struct/MarchedFogInfo_json.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/data/LevelSetData.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/io/VolumeFile.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/io/VolumeDirectoryProcessor.cpp
@@ -94,6 +107,7 @@ target_link_libraries(${PROJECT_NAME}
     PUBLIC
         Starlight::starlight
         starlight_common
+        nlohmann_json::nlohmann_json
         OpenVDB::openvdb
         TBB::tbb
         zstd::libzstd
