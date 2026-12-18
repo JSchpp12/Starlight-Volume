@@ -14,7 +14,7 @@ class RayDistanceCalculator
   public:
     RayDistanceCalculator(std::span<const float> distances, std::span<const uint32_t> validityMask) noexcept;
 
-    DistanceCalculationResult calculate() const noexcept;
+    DistanceCalculationResult operator()() const noexcept;
 
   private:
     /// @brief Non-owning view of the mapped ray distance data gathered by the marched fog renderer(s).

@@ -1,24 +1,28 @@
 #pragma once
 
 #include "star_volume/util/from_shader/DistanceCalculationResult.hpp"
+#include "star_volume/util/to_shader/FinalizedInfo.hpp"
 
 namespace star::volume::from_shader
 {
 
 /// @brief Computes the visibility distance of the exponential fog model as the distance from the camera at which @ref
 /// cutoffPerceptionPercentage of the scene contrast has been lost to fog.
-struct ExponentialDistanceCalculator
+class ExponentialDistanceCalculator
 {
-    ExponentialDistanceCalculator(const float density, const float cutoffPerceptionPercentage = 0.95f)
-        : density(density), cutoffPerceptionPercentage(cutoffPerceptionPercentage)
+  public:
+    explicit ExponentialDistanceCalculator(const to_shader::FinalizedInfo &finalized,
+                                           const float cutoffPerceptionPercentage = 0.95f)
+        : m_finalizedInfo(&finalized), m_cutoffPerceptionPercentage(cutoffPerceptionPercentage)
     {
     }
 
-    /// @brief Density of the exponential fog -- as applied via: fogAmount = 1.0 - exp(-density * distance)
-    float density{0.0f};
-    /// @brief Portion of scene contrast that must be lost to fog for a pixel to be considered "not visible"
-    float cutoffPerceptionPercentage{0.95f};
+    DistanceCalculationResult operator()() const noexcept;
 
-    DistanceCalculationResult calculate() const noexcept;
+  private:
+    /// @brief Shader-space fog parameters from @ref to_shader::FinalizedInfo::expFog_density
+    const to_shader::FinalizedInfo *m_finalizedInfo{nullptr};
+    /// @brief Portion of scene contrast that must be lost to fog for a pixel to be considered "not visible"
+    float m_cutoffPerceptionPercentage{0.95f};
 };
 } // namespace star::volume::from_shader

@@ -1,16 +1,21 @@
 #include "star_volume/util/from_shader/LinearDistanceCalculator.hpp"
 
+#include <cassert>
+
 namespace star::volume::from_shader
 {
 
-DistanceCalculationResult LinearDistanceCalculator::calculate() const noexcept
+DistanceCalculationResult LinearDistanceCalculator::operator()() const noexcept
 {
-    if (farDist < nearDist)
+    assert(m_finalizedInfo != nullptr &&
+           "Finalized shader info must remain valid for the duration of the LinearDistanceCalculator lifetime");
+
+    if (m_finalizedInfo->linearFog_farDist < m_finalizedInfo->linearFog_nearDist)
     {
         return std::unexpected(DistanceCalculatorException{DistanceCalculatorError::invalidLinearFogRange});
     }
 
-    if (cutoffPerceptionPercentage <= 0.0f || cutoffPerceptionPercentage >= 1.0f)
+    if (m_cutoffPerceptionPercentage <= 0.0f || m_cutoffPerceptionPercentage >= 1.0f)
     {
         return std::unexpected(DistanceCalculatorException{DistanceCalculatorError::invalidCutoffPerceptionPercentage});
     }
@@ -20,10 +25,11 @@ DistanceCalculationResult LinearDistanceCalculator::calculate() const noexcept
     };
 
     return VisibilityDistanceInfo{
-        .cutoffPerceptionPercentage = cutoffPerceptionPercentage,
+        .cutoffPerceptionPercentage = m_cutoffPerceptionPercentage,
         .rayMetrics = std::nullopt,
-        .simpleDistance = calculateSimpleDistance(static_cast<double>(nearDist), static_cast<double>(farDist),
-                                                  static_cast<double>(cutoffPerceptionPercentage))};
+        .simpleDistance = calculateSimpleDistance(static_cast<double>(m_finalizedInfo->linearFog_nearDist),
+                                                  static_cast<double>(m_finalizedInfo->linearFog_farDist),
+                                                  static_cast<double>(m_cutoffPerceptionPercentage))};
 }
 
 } // namespace star::volume::from_shader

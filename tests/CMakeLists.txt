@@ -2,6 +2,7 @@ find_package(GTest CONFIG REQUIRED)
 
 add_executable(starlight_volume_tests
     test_VDBLibraryReader.cpp
+    test_distance_metrics_json.cpp
 )
 
 target_link_libraries(starlight_volume_tests PRIVATE

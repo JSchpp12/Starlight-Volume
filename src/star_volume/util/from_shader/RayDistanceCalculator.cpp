@@ -107,7 +107,7 @@ RayDistanceCalculator::RayDistanceCalculator(std::span<const float> distances,
 {
 }
 
-DistanceCalculationResult RayDistanceCalculator::calculate() const noexcept
+DistanceCalculationResult RayDistanceCalculator::operator()() const noexcept
 {
     if (m_distances.size() != m_validityMask.size())
     {

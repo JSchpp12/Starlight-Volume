@@ -9,11 +9,12 @@ namespace star::volume::to_shader
 class LinearFogCalculator
 {
   public:
-    explicit LinearFogCalculator(const LinearFogInfo *linearInfo);
+    LinearFogCalculator(const LinearFogInfo *linearInfo, double cutoffPerceptionPercentage = 0.95);
 
     bool operator()(FinalizedInfo &finalized) const noexcept;
 
   private:
     const LinearFogInfo *m_linearInfo;
+    double m_cutoffPerceptionPercentage;
 };
 } // namespace star::volume::to_shader

@@ -1,18 +1,22 @@
 #include "star_volume/util/from_shader/ExponentialDistanceCalculator.hpp"
 
+#include <cassert>
 #include <cmath>
 
 namespace star::volume::from_shader
 {
 
-DistanceCalculationResult ExponentialDistanceCalculator::calculate() const noexcept
+DistanceCalculationResult ExponentialDistanceCalculator::operator()() const noexcept
 {
-    if (density <= 0.0f)
+    assert(m_finalizedInfo != nullptr &&
+           "Finalized shader info must remain valid for the duration of the ExponentialDistanceCalculator lifetime");
+
+    if (m_finalizedInfo->expFog_density <= 0.0f)
     {
         return std::unexpected(DistanceCalculatorException{DistanceCalculatorError::invalidExponentialDensity});
     }
 
-    if (cutoffPerceptionPercentage <= 0.0f || cutoffPerceptionPercentage >= 1.0f)
+    if (m_cutoffPerceptionPercentage <= 0.0f || m_cutoffPerceptionPercentage >= 1.0f)
     {
         return std::unexpected(DistanceCalculatorException{DistanceCalculatorError::invalidCutoffPerceptionPercentage});
     }
@@ -21,10 +25,11 @@ DistanceCalculationResult ExponentialDistanceCalculator::calculate() const noexc
         return -std::log(1.0 - cutoff) / density;
     };
 
-    return VisibilityDistanceInfo{.cutoffPerceptionPercentage = cutoffPerceptionPercentage,
-                                  .rayMetrics = std::nullopt,
-                                  .simpleDistance = calculateSimpleDistance(
-                                      static_cast<double>(density), static_cast<double>(cutoffPerceptionPercentage))};
+    return VisibilityDistanceInfo{
+        .cutoffPerceptionPercentage = m_cutoffPerceptionPercentage,
+        .rayMetrics = std::nullopt,
+        .simpleDistance = calculateSimpleDistance(static_cast<double>(m_finalizedInfo->expFog_density),
+                                                  static_cast<double>(m_cutoffPerceptionPercentage))};
 }
 
 } // namespace star::volume::from_shader
