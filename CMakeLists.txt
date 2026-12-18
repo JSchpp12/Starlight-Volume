@@ -58,6 +58,10 @@ set(${PROJECT_NAME}_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/service/PendingVDBLibrary.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/service/VDBFileService.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/transfer/VDBTransfer.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/util/to_shader/ExpFogCalculator.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/util/to_shader/FinalizedInfo.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/util/to_shader/LinearFogCalculator.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/util/to_shader/MarchedFogCalculator.hpp
 )
 
 set(${PROJECT_NAME}_SOURCES
@@ -76,6 +80,9 @@ set(${PROJECT_NAME}_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/material/VolumeDataMaterial.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/service/VDBFileService.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/transfer/VDBTransfer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/util/to_shader/ExpFogCalculator.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/util/to_shader/LinearFogCalculator.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/util/to_shader/MarchedFogCalculator.cpp
 )
 
 add_library(${PROJECT_NAME} STATIC

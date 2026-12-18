@@ -4,22 +4,16 @@ namespace star::volume
 {
 struct ExpFogInfo
 {
-    float density = 0.0f;
-
-    ExpFogInfo() = default;
-
-    ExpFogInfo(float density) : density(density)
-    {
-    }
+    float visibilityDistance = 0.0f;
 
     bool operator==(const ExpFogInfo &other) const
     {
-        return this->density == other.density;
+        return this->visibilityDistance == other.visibilityDistance;
     }
 
     bool operator!=(const ExpFogInfo &other) const
     {
-        return this->density != other.density;
+        return this->visibilityDistance != other.visibilityDistance;
     }
 };
 } // namespace star::volume
