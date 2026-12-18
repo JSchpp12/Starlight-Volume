@@ -62,6 +62,18 @@ set(${PROJECT_NAME}_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/util/to_shader/FinalizedInfo.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/util/to_shader/LinearFogCalculator.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/util/to_shader/MarchedFogCalculator.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/render_system/CopyDstResources.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/util/from_shader/DistanceCalculationResult.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/util/from_shader/DistanceCalculatorException.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/util/from_shader/ExponentialDistanceCalculator.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/util/from_shader/LinearDistanceCalculator.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/util/from_shader/RayDistanceStats.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/util/from_shader/RayDistanceCalculator.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/util/from_shader/RayDistanceStats_json.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/util/from_shader/RayVisibilityMetrics.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/util/from_shader/RayVisibilityMetrics_json.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/util/from_shader/VisibilityDistanceInfo.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/star_volume/util/from_shader/VisibilityDistanceInfo_json.hpp
 )
 
 set(${PROJECT_NAME}_SOURCES
@@ -83,6 +95,13 @@ set(${PROJECT_NAME}_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/util/to_shader/ExpFogCalculator.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/util/to_shader/LinearFogCalculator.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/util/to_shader/MarchedFogCalculator.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/util/from_shader/DistanceCalculatorException.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/util/from_shader/ExponentialDistanceCalculator.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/util/from_shader/LinearDistanceCalculator.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/util/from_shader/RayDistanceStats_json.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/util/from_shader/RayDistanceCalculator.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/util/from_shader/RayVisibilityMetrics_json.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/star_volume/util/from_shader/VisibilityDistanceInfo_json.cpp
 )
 
 add_library(${PROJECT_NAME} STATIC
